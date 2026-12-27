@@ -1,0 +1,66 @@
+# Tiny Tapeout project information
+project:
+  title:        "FSBB ZVS controller prototype"      # Project title
+  author:       "Cedric Colonna (POWCOMA)"           # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Analog four-phase ZVS controller for a four-switch buck-boost converter"      # One line description of what your project does
+  language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
+  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "2x2"          # Valid values for analog projects: 1x2, 2x2
+
+  # How many analog pins does your project use?
+  analog_pins: 6        # Valid values: 0 to 6
+  uses_vapwr: true        # Set to true if your project uses second analog power supply (VAPWR) in addition to 1.8V (VDPWR)
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_powcoma_fsbb"
+
+  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "TM, test-mode enable"
+  ui[1]: "VSET[0], output voltage setpoint LSB"
+  ui[2]: "VSET[1]"
+  ui[3]: "VSET[2]"
+  ui[4]: "VSET[3]"
+  ui[5]: "VSET[4], setpoint MSB"
+  ui[6]: "EN, converter enable"
+  ui[7]: "SDI, configuration data in"
+
+  # Outputs
+  uo[0]: "BHS, buck high-side gate command"
+  uo[1]: "BLS, buck low-side gate command"
+  uo[2]: "OHS, boost high-side gate command"
+  uo[3]: "OLS, boost low-side gate command"
+  uo[4]: "debug: pulse skipping"
+  uo[5]: "ENOK, converter enabled"
+  uo[6]: "debug: phase latch A, inverted"
+  uo[7]: "debug: phase latch B, inverted"
+
+  # Bidirectional pins
+  uio[0]: "SDO, configuration read-back (output)"
+  uio[1]: "debug: end-of-T3 detector output"
+  uio[2]: "debug: end-of-T3 detector armed (1 = active)"
+  uio[3]: "debug: internal clock (end-of-period pulse)"
+  uio[4]: "debug: bias established"
+  uio[5]: "debug: VAPWR missing"
+  uio[6]: "debug: SNS low detector"
+  uio[7]: "debug: test mode active"
+
+  # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
+  ua[0]: "SNS, buck low-side switch node sense"
+  ua[1]: "SNSK, buck power ground Kelvin"
+  ua[2]: "FB, error amplifier inverting input"
+  ua[3]: "COMP, error amplifier output"
+  ua[4]: "IVIN, input voltage sense current"
+  ua[5]: "IVBUS, output voltage sense current"
+
+# Do not change!
+yaml_version: 6
